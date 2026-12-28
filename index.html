@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theatercafé Magdeburg | Bar &amp; Bistro im Schauspielhaus</title>
+  <meta name="description" content="Theatercafé im Schauspielhaus Magdeburg: Bar, Bistro und Kulturort mit Drinks, Kaffee, kleinen Speisen und Veranstaltungen. Auch ohne Theaterkarte willkommen.">
+  <link rel="icon" type="image/png" href="Bilder/TC-icon.png">
+  <style>
+    :root {
+      --bg-color: #030711;
+      --surface-color: #080d16;
+      --text-main: #ffffff;
+      --text-muted: #c4c6cc;
+      --border-color: rgba(211, 176, 102, 0.5);
+      --border-strong: #e0bf70;
+      --font-display: 'Broadway', Georgia, serif;
+      --font-serif: 'Georgia Pro Cond Black', Georgia, serif;
+      --font-sans: Georgia, 'Times New Roman', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(3, 7, 17, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 88px;
+      height: 58px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .social-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .social-nav a {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    .social-nav a:hover {
+      opacity: 0.78;
+    }
+
+    .social-nav img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .social-nav .instagram-icon {
+      mix-blend-mode: screen;
+    }
+
+    .social-nav .google-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    .btn-nav {
+      border: 1px solid var(--border-strong);
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+    }
+
+    .btn-nav:hover {
+      background-color: var(--text-main);
+      color: var(--bg-color);
+      opacity: 1;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .pausen-box,
+    .partner-logo,
+    .photo-card,
+    .event-card,
+    .reservation-box,
+    .highlight-card {
+      position: relative;
+      box-shadow:
+        inset 0 0 0 1px rgba(224, 191, 112, 0.24),
+        0 0 0 1px rgba(224, 191, 112, 0.18);
+    }
+
+    .pausen-box::before,
+    .partner-logo::before,
+    .photo-card::before,
+    .event-card::before,
+    .reservation-box::before,
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.72;
+      background:
+        linear-gradient(var(--border-strong), var(--border-strong)) left top / 18px 1px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) left top / 1px 18px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) right top / 18px 1px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) right top / 1px 18px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 18px 1px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) left bottom / 1px 18px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 18px 1px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) right bottom / 1px 18px no-repeat;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+    }
+
+    section:not(.hero) h2::after {
+      content: "";
+      display: block;
+      width: 9px;
+      height: 9px;
+      margin: 1rem auto 0;
+      border: 1px solid var(--border-strong);
+      transform: rotate(45deg);
+    }
+
+    /* Hero / Logo Bereich im Stil des Covers */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 520px;
+      padding: 5.5rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background:
+        linear-gradient(180deg, rgba(3, 7, 17, 0.28), rgba(3, 7, 17, 0.52) 58%, rgba(3, 7, 17, 0.86)),
+        url("Bilder/Biergarten.jpeg") center 55% / cover no-repeat;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .logo-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      line-height: 1.05;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      margin: 0 auto 2.5rem auto;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--text-main);
+      color: var(--bg-color);
+    }
+
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--text-main);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text-main);
+      color: var(--bg-color);
+    }
+
+    /* Über uns */
+    #ueber-uns {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #ueber-uns::before,
+    #ueber-uns::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 0;
+      width: clamp(220px, 28vw, 380px);
+      background-repeat: no-repeat;
+      background-position: center 1.5rem;
+      background-size: contain;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+
+    #ueber-uns::before {
+      background-image: url("Bilder/Scheinwerfer_links.jpg");
+    }
+
+    #ueber-uns::after {
+      left: auto;
+      right: 0;
+      background-image: url("Bilder/Scheinwerfer_rechts.jpg");
+    }
+
+    #ueber-uns .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    #ueber-uns h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    #ueber-uns .section-meta {
+      text-align: center;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .pausen-box {
+      border: 1px solid var(--border-strong);
+      padding: 1.75rem;
+      background-color: var(--surface-color);
+    }
+
+    .pausen-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pausen-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .partner-logos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .partner-logo {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .partner-logo img {
+      display: block;
+      width: 100%;
+      max-width: 96px;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    .partner-logo span {
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .partner-logo:hover,
+    .partner-logo:focus-visible {
+      border-color: var(--border-strong);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-auto-columns: minmax(220px, calc((100% - 3rem) / 4));
+      grid-auto-flow: column;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding-bottom: 0.75rem;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: var(--text-muted) var(--surface-color);
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #eindruecke {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #eindruecke::before,
+    #eindruecke::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      z-index: 0;
+      width: clamp(24px, calc((100vw - 1000px) / 2 + 24px), 300px);
+      height: 480px;
+      background: url("Bilder/Scheinwerfer_unten.jpg") bottom / contain no-repeat;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+
+    #eindruecke::before {
+      left: 0;
+    }
+
+    #eindruecke::after {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    #eindruecke .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    #eindruecke .section-meta,
+    #eindruecke h2,
+    #eindruecke .section-intro {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .photo-gallery-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .photo-arrow {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-arrow:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+
+    .photo-card {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      scroll-snap-align: start;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+
+    .photo-card img:focus-visible {
+      outline: 2px solid #d5ad82;
+      outline-offset: -2px;
+    }
+
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      width: min(92vw, 1100px);
+      max-width: none;
+      max-height: 90vh;
+      margin: auto;
+      overflow: hidden;
+      padding: 3.75rem 4.5rem 1rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      color: var(--text-main);
+    }
+
+    .photo-lightbox::backdrop {
+      background-color: rgba(0, 0, 0, 0.88);
+    }
+
+    .photo-lightbox figure {
+      margin: 0;
+    }
+
+    .photo-lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(90vh - 8rem);
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .photo-lightbox figcaption {
+      padding-top: 0.75rem;
+      text-align: center;
+    }
+
+    .photo-lightbox-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-main);
+      font: inherit;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .photo-lightbox-nav {
+      position: absolute;
+      top: 50%;
+      width: 2.75rem;
+      height: 2.75rem;
+      transform: translateY(-50%);
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 1.75rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-lightbox-previous {
+      left: 0.75rem;
+    }
+
+    .photo-lightbox-next {
+      right: 0.75rem;
+    }
+
+    .photo-card figcaption {
+      padding: 0.75rem 0.9rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    /* Karte & Tabs */
+    #karte > .container > .section-meta,
+    #karte > .container > h2 {
+      text-align: center;
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--bg-color);
+      background-color: var(--text-main);
+    }
+
+    .menu-panel {
+      display: none;
+    }
+
+    .menu-panel.active {
+      display: block;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 2.5rem;
+    }
+
+    .menu-category {
+      margin-bottom: 1.5rem;
+    }
+
+    .platter-category {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .platter-copy {
+      min-width: 0;
+    }
+
+    .soup-category {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .soup-image {
+      display: block;
+      width: min(100%, 220px);
+      max-height: 165px;
+      flex: 0 0 auto;
+      margin: auto auto 0;
+      object-fit: contain;
+    }
+
+    .platter-image {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+    }
+
+    .cat-header {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .menu-icon {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .menu-icon[src$=".jpg"],
+    .menu-icon[src$=".jpeg"] {
+      mix-blend-mode: screen;
+    }
+
+    .cat-header h3 {
+      order: 1;
+      font-size: 1.5rem;
+    }
+
+    .cat-size {
+      order: 3;
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-align: right;
+    }
+
+    .cat-header .menu-icon {
+      order: 2;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(211, 176, 102, 0.16);
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .item-desc {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .item-price {
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .menu-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+
+    .tea-varieties {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .tea-varieties span {
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .highlight-card {
+      border: 1px solid var(--border-color);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      background-color: var(--surface-color);
+    }
+
+    /* Events */
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #events {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #events::before,
+    #events::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 0;
+      width: clamp(220px, 28vw, 380px);
+      background-repeat: no-repeat;
+      background-position: center 1.5rem;
+      background-size: contain;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+
+    #events::before {
+      background-image: url("Bilder/Scheinwerfer_links.jpg");
+    }
+
+    #events::after {
+      left: auto;
+      right: 0;
+      background-image: url("Bilder/Scheinwerfer_rechts.jpg");
+    }
+
+    #events .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    #events .section-meta,
+    #events h2,
+    #events .section-intro {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      align-items: center;
+    }
+
+    .event-card-with-poster {
+      grid-template-columns: 160px minmax(0, 1fr) 120px;
+    }
+
+    .event-poster-button {
+      display: block;
+      width: min(100%, 120px);
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .event-poster {
+      display: block;
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+    }
+
+    .event-date {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      border-right: 1px solid var(--border-color);
+      padding-right: 1rem;
+    }
+
+    .event-date span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .event-details h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .event-details p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .event-email-link,
+    .event-email-link:visited {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+
+    .event-email-link:hover {
+      opacity: 0.75;
+    }
+
+    .event-details ul {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .event-details li + li {
+      margin-top: 0.25rem;
+    }
+
+    /* Reservierung (orderbird) */
+    .reservation-box {
+      border: 1px solid var(--border-strong);
+      padding: 2.5rem;
+      background-color: var(--surface-color);
+      text-align: center;
+    }
+
+    #reservierung {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #reservierung::before,
+    #reservierung::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      z-index: 0;
+      width: clamp(24px, calc((100vw - 1000px) / 2 + 24px), 300px);
+      height: 480px;
+      background: url("Bilder/Scheinwerfer_unten.jpg") bottom / contain no-repeat;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+
+    #reservierung::before {
+      left: 0;
+    }
+
+    #reservierung::after {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    #reservierung .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .orderbird-placeholder {
+      margin-top: 1.5rem;
+      padding: 3rem 1.5rem;
+      border: 1px dashed var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3.5rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    footer h4 {
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+
+    .footer-bottom > div {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-bottom a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--text-main);
+    }
+
+    .hero .section-meta {
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-panel[hidden] {
+      display: none;
+    }
+
+    .menu-notice {
+      margin-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .reservation-box > p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--text-muted);
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin: 0 0 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .orderbird-placeholder strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-grid p {
+      margin-bottom: 0.35rem;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text-main);
+    }
+
+    :focus-visible {
+      outline: 2px solid #d5ad82;
+      outline-offset: 4px;
+    }
+
+    section[id],
+    footer [id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Mobile Anpassungen */
+    @media (max-width: 768px) {
+      html {
+        scrollbar-width: none;
+      }
+      html::-webkit-scrollbar {
+        display: none;
+      }
+      .about-grid, .event-card {
+        grid-template-columns: 1fr;
+      }
+      .photo-grid {
+        grid-auto-columns: minmax(240px, calc((100% - 0.75rem) / 2));
+        gap: 0.75rem;
+      }
+      .event-date {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.75rem;
+        padding-right: 0;
+      }
+      nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      nav a {
+        font-size: 0.78rem;
+      }
+      h2 {
+        font-size: 2.1rem;
+      }
+      .reservation-box {
+        padding: 1.5rem;
+      }
+      .hero {
+        min-height: 460px;
+        padding: 4rem 1rem;
+      }
+      #ueber-uns::before,
+      #ueber-uns::after {
+        width: 180px;
+        background-position: center 2rem;
+        opacity: 0.68;
+      }
+      #events::before,
+      #events::after {
+        width: 180px;
+        background-position: center 2rem;
+        opacity: 0.68;
+      }
+      #eindruecke::before,
+      #eindruecke::after {
+        display: none;
+      }
+      #reservierung::before,
+      #reservierung::after {
+        display: none;
+      }
+      .platter-category {
+        grid-template-columns: 1fr;
+      }
+      .platter-image {
+        max-height: 260px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-container {
+        justify-content: center;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 0.7rem 1rem;
+      }
+      .logo-title {
+        font-size: clamp(2rem, 9vw, 2.6rem);
+      }
+      .photo-grid {
+        grid-auto-columns: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand-group">
+        <a class="brand" href="#start">
+          <img class="brand-logo" src="assets/images/theatercafe-logo.jpeg" alt="Theatercafé im Schauspielhaus">
+        </a>
+        <div class="social-nav" aria-label="Social Media und Unternehmensprofil">
+          <a href="https://www.instagram.com/theatercafe.md/" target="_blank" rel="noopener noreferrer" aria-label="Instagram-Profil des Theatercafés">
+            <img class="instagram-icon" src="Bilder/Insta_logo_bw.jpg" alt="">
+          </a>
+          <a href="https://share.google/dlB1gflkBgr19D3Pl" target="_blank" rel="noopener noreferrer" aria-label="Google-Unternehmensprofil des Theatercafés">
+            <img class="google-icon" src="Bilder/Google__G__logo.svg.png" alt="">
+          </a>
+        </div>
+      </div>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#eindruecke">Galerie</a></li>
+          <li><a href="#karte">Karte</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a class="btn-nav" href="#reservierung">Reservieren</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="logo-lockup">
+        <h1 class="logo-title">Theatercafé<br>im Schauspielhaus</h1>
+      </div>
+      <span class="section-meta">Ein Ort für Kultur und Begegnung</span>
+      <p class="hero-sub">Das Theatercafé ist Bar, Bistro und Veranstaltungsort. Hier kommen Menschen zusammen, um gut zu essen, etwas zu trinken und Kultur zu erleben. Vor oder nach einer Vorstellung und genauso gern ganz unabhängig davon.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#karte">Zur Karte</a>
+        <a class="btn btn-outline" href="#reservierung">Tisch reservieren</a>
+      </div>
+    </section>
+
+    <section id="ueber-uns">
+      <div class="container">
+        <span class="section-meta">Über uns</span>
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>Ein Ort für alle.</h2>
+            <p>Das Theatercafé vereint das Beste aus Café, Bar und Bistro. Hier gibt es gute Drinks, Kaffee und eine Auswahl an kleinen Speisen. Ein Ort, an dem man gern länger bleibt, miteinander ins Gespräch kommt und den Alltag für eine Weile hinter sich lässt.</p>
+            <p>Natürlich freuen wir uns auf das Publikum des Schauspielhauses. Genauso willkommen sind alle, die einfach so bei uns vorbeischauen. Für einen Drink nach der Arbeit, einen schönen Abend mit Freunden oder aus Neugier auf das, was bei uns los ist, braucht es keine Theaterkarte.</p>
+            <p>Auf unserer Karte stehen Getränke und Speisen für den kleinen Hunger und den langen Abend. Dazu kommen saisonale Besonderheiten, die immer wieder für Abwechslung sorgen.</p>
+          </div>
+          <aside class="pausen-box">
+            <h3>Aus der Region</h3>
+            <p>Unser Kaffee kommt von KRÖM aus Magdeburg, das Bier von Brewckau aus Buckau. Wir freuen uns, mit Partnern aus der Region zusammenzuarbeiten.</p>
+            <div class="partner-logos" aria-label="Unsere Partner">
+              <a class="partner-logo" href="https://kaffeeroesterei-magdeburg.de/" target="_blank" rel="noopener noreferrer">
+                <img src="Bilder/kröm.jpg" alt="Logo der KRÖM Kaffeerösterei">
+                <span>KRÖM Kaffeerösterei</span>
+              </a>
+              <a class="partner-logo" href="https://www.brewckau.de/" target="_blank" rel="noopener noreferrer">
+                <img src="Bilder/logo_brewckau.png" alt="Logo des Brauhaus Brewckau">
+                <span>Brauhaus Brewckau</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="eindruecke">
+      <div class="container">
+        <span class="section-meta">Ein Blick ins Theatercafé</span>
+        <h2>Einblicke ins Theatercafé</h2>
+        <p class="section-intro">Ein Eindruck von unserem Ort, dem Biergarten und dem, was bei uns auf den Tisch kommt.</p>
+        <div class="photo-gallery-controls" role="group" aria-label="Foto-Galerie steuern">
+          <button class="photo-arrow" type="button" data-photo-direction="previous" aria-label="Vorherige Fotos anzeigen" aria-controls="photo-gallery-track" disabled>‹</button>
+          <button class="photo-arrow" type="button" data-photo-direction="next" aria-label="Nächste Fotos anzeigen" aria-controls="photo-gallery-track">›</button>
+        </div>
+        <div class="photo-grid" id="photo-gallery-track" role="region" aria-label="Fotos aus dem Theatercafé" tabindex="0">
+          <figure class="photo-card">
+            <img src="Bilder/Bruschetta%20und%20Allerlei%20Platte.jpeg" alt="Bruschetta und Allerlei Platte mit Brot, Aufstrichen und Getränken" loading="lazy">
+            <figcaption>Bruschetta &amp; Allerlei Platte</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Bruschetta.jpg" alt="Bruschetta auf einem Holzbrett" loading="lazy">
+            <figcaption>Bruschetta</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Kürbiscreme%20Suppe.jpg" alt="Kürbiscremesuppe mit Kürbiskernen und Brot" loading="lazy">
+            <figcaption>Kürbiscremesuppe</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Couscous-Salat.jpg" alt="Couscous-Salat mit Rucola und Kernen" loading="lazy">
+            <figcaption>Couscous-Salat</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Dreierlei%20Vegane%20Aufstriche.jpg" alt="Drei vegane Aufstriche mit Brot" loading="lazy">
+            <figcaption>Dreierlei vegane Aufstriche</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Grilled%20Paprika%20Sandwich.jpg" alt="Grilled Paprika Sandwich" loading="lazy">
+            <figcaption>Grilled Paprika Sandwich</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Hummus.jpg" alt="Hummus mit Brot und Gemüse" loading="lazy">
+            <figcaption>Hummus mit Brot und Gemüsesticks</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Linsensalat.jpg" alt="Linsensalat mit Gemüse und Hirtenkäse" loading="lazy">
+            <figcaption>Linsensalat</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Pulled%20Chicken%20Sandwich.jpg" alt="Pulled Chicken Sandwich mit Beilagensalat" loading="lazy">
+            <figcaption>Pulled Chicken Sandwich</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Dreierlei%20Aufstriche%20und%20Grilled%20Paprika%20Sandwich.jpeg" alt="Grilled Paprika Sandwich mit drei veganen Aufstrichen und Brot" loading="lazy">
+            <figcaption>Grilled Paprika &amp; vegane Aufstriche</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Filmabend%20(2).jpeg" alt="Gastraum im Theatercafé mit Tischen, Pflanzen und beleuchteter Leinwand" loading="lazy">
+            <figcaption>Im Theatercafé</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Biergarten_2.jpg" alt="Biergarten mit Bäumen und Sitzplätzen im Freien" loading="lazy">
+            <figcaption>Biergarten im Grünen</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Brewckau.jpg" alt="Brewckau Stock Dunkel als Flasche und im Glas" loading="lazy">
+            <figcaption>Brewckau Stock Dunkel und Tach Hell</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Biergarten_3.jpg" alt="Biergarten mit Tischen und Sitzplätzen unter Bäumen" loading="lazy">
+            <figcaption>Ein weiterer Blick in den Biergarten</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="Bilder/Filmabend.jpeg" alt="Gastraum mit Leinwand während eines Filmabends" loading="lazy">
+            <figcaption>Filmabend im Café</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Foto vergrößert">
+      <button class="photo-lightbox-close" type="button" aria-label="Foto schließen" autofocus>×</button>
+      <button class="photo-lightbox-nav photo-lightbox-previous" type="button" aria-label="Vorheriges Foto">‹</button>
+      <button class="photo-lightbox-nav photo-lightbox-next" type="button" aria-label="Nächstes Foto">›</button>
+      <figure>
+        <img id="photo-lightbox-image" alt="">
+        <figcaption id="photo-lightbox-caption"></figcaption>
+      </figure>
+    </dialog>
+
+    <section id="karte">
+      <div class="container">
+        <span class="section-meta">Essen und Trinken</span>
+        <h2>Unsere Karte</h2>
+        <div class="menu-tabs" role="tablist" aria-label="Karten-Kategorien">
+          <button class="tab-btn active" id="tab-speisen" type="button" role="tab" aria-selected="true" aria-controls="panel-speisen">Speisen</button>
+          <button class="tab-btn" id="tab-getraenke" type="button" role="tab" aria-selected="false" aria-controls="panel-getraenke" tabindex="-1">Getränke ohne Alkohol</button>
+          <button class="tab-btn" id="tab-alkohol" type="button" role="tab" aria-selected="false" aria-controls="panel-alkohol" tabindex="-1">Getränke mit Alkohol</button>
+        </div>
+
+        <div class="menu-panel active" id="panel-speisen" role="tabpanel" aria-labelledby="tab-speisen">
+          <div class="menu-grid">
+            <div class="menu-category">
+              <div class="cat-header"><h3>Snacks</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Snackmix</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Oliven</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Bruschetta</span></div><span class="item-price">6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Hummus</span><span class="item-desc">Ciabatta mit hausgemachtem Hummus</span></div><span class="item-price">5,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Dreierlei vegane Aufstriche</span><span class="item-desc">Ciabatta mit wechselnden Aufstrichen</span></div><span class="item-price">6,00 €</span></div>
+            </div>
+            <div class="menu-category soup-category">
+              <div class="cat-header"><h3>Suppe</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Hausgemachte Suppe</span><span class="item-desc">Mit frischem Brot</span></div><span class="item-price">8,50 €</span></div>
+              <img class="soup-image" src="Bilder/suppe.png" alt="Illustration einer Schale Suppe" loading="lazy">
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/sandwich.png" alt=""><h3>Sandwiches</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Pulled Chicken Sandwich</span><span class="item-desc">Mit Gewürzgurken, Röstzwiebeln, Barbecuesauce und Krautsalat</span></div><span class="item-price">9,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Grilled Paprika Sandwich</span><span class="item-desc">Mit gegrillter Paprika, Hummus und Rucola</span></div><span class="item-price">8,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="assets/images/salad.jpeg" alt=""><h3>Salate</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Linsensalat mit Hirtenkäse</span><span class="item-desc">Linsensalat mit Tomaten und Hirtenkäse</span></div><span class="item-price">9,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Couscous-Salat mit Tofu</span><span class="item-desc">Mit mariniertem Räuchertofu, Kürbis, Apfel und Walnüssen</span></div><span class="item-price">11,50 €</span></div>
+            </div>
+            <div class="menu-category platter-category">
+              <div class="platter-copy">
+                <div class="cat-header"><h3>Allerlei Platte</h3></div>
+                <p class="menu-note">Wählbar aus einem wechselnden Angebot von Wurst, Käse und veganen Aufstrichen. Dazu gibt es frisches Brot, Cracker, Oliven, Cornichons, Trauben, Feigenmarmelade und/oder Senf.</p>
+                <div class="menu-item"><div class="item-info"><span class="item-name">3 Sorten</span></div><span class="item-price">13,00 €</span></div>
+                <div class="menu-item"><div class="item-info"><span class="item-name">5 Sorten</span></div><span class="item-price">18,50 €</span></div>
+              </div>
+              <img class="platter-image" src="Bilder/Allerlei_Platte.png" alt="Illustration einer gemischten Platte mit Käse, Brot und Beilagen" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-panel" id="panel-getraenke" role="tabpanel" aria-labelledby="tab-getraenke" hidden>
+          <div class="menu-grid">
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/kaffee.png" alt=""><h3>Kaffee</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Espresso</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Doppio</span></div><span class="item-price">4,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Cafe Crema</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Cappuccino</span></div><span class="item-price">3,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Milchkaffee</span></div><span class="item-price">4,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/tee.png" alt=""><h3>Tee</h3><span class="cat-size">Teesorten</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Tasse</span></div><span class="item-price">2,50 €</span></div>
+              <div class="tea-varieties" aria-label="Verfügbare Teesorten">
+                <span>Grüner Tee</span>
+                <span>Earl Grey</span>
+                <span>Pfefferminztee</span>
+                <span>Früchtetee</span>
+                <span>Kräutertee</span>
+              </div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/Saft.png" alt=""><h3>Säfte &amp; Schorlen</h3><span class="cat-size">0,25 l / 0,5 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Apfel</span></div><span class="item-price">3,50 € / 5,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Orange</span></div><span class="item-price">3,50 € / 5,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Rhabarber</span></div><span class="item-price">3,50 € / 5,00 €</span></div>
+              <p class="menu-note">Alle Säfte gibt es auch als Schorle.</p>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/wasser.png" alt=""><h3>Wasser</h3><span class="cat-size">Still oder Medium</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Auenwald Gourmet</span><span class="item-desc">0,25 l</span></div><span class="item-price">2,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Auenwald Gourmet</span><span class="item-desc">0,7 l</span></div><span class="item-price">4,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/limo.png" alt=""><h3>Limonaden</h3><span class="cat-size">0,2 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Coca Cola</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Coca Cola Zero</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Sprite</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Schweppes Tonic Water</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Schweppes Bitter Lemon</span></div><span class="item-price">3,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Schweppes Ginger Ale</span></div><span class="item-price">3,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><h3>Limonaden</h3><span class="cat-size">0,33 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Bionade Zitrone-Bergamotte</span></div><span class="item-price">3,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Bionade Orange-Ingwer</span></div><span class="item-price">3,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Fassbrause Maracuja</span></div><span class="item-price">3,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Fassbrause Holunder</span></div><span class="item-price">3,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Paulaner Spezi</span></div><span class="item-price">3,00 €</span></div>
+            </div>
+          </div>
+          <div class="highlight-card"><h3>Vorbestellungen für die Pause</h3><p>Keine Lust auf Stress in der Pause? Einfach an der Bar vorbestellen und entspannt genießen.</p></div>
+        </div>
+
+        <div class="menu-panel" id="panel-alkohol" role="tabpanel" aria-labelledby="tab-alkohol" hidden>
+          <div class="menu-grid">
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/bier.png" alt=""><h3>Fassbier</h3><span class="cat-size">0,3 l / 0,5 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Brewckau Tach Hell</span></div><span class="item-price">3,50 € / 5,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Brewckau Chinook Lager</span></div><span class="item-price">3,50 € / 5,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/Flaschenbier.png" alt=""><h3>Flaschenbier</h3><span class="cat-size">0,33 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Becks Pils</span></div><span class="item-price">4,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Becks Blue (alkoholfrei)</span></div><span class="item-price">4,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Spaten</span></div><span class="item-price">4,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Gösser Naturradler</span></div><span class="item-price">4,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Brewckau Stock Dunkel</span></div><span class="item-price">5,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><h3>Flaschenbier</h3><span class="cat-size">0,5 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Franziskaner Hefeweizen</span></div><span class="item-price">5,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Hefeweizen (alkoholfrei)</span></div><span class="item-price">5,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/wein.png" alt=""><h3>Rotwein</h3><span class="cat-size">0,1 l / 0,2 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Montepulciano d’Abruzzo</span><span class="item-desc">Cantina Tollo, trocken</span></div><span class="item-price">3,50 € / 6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Primitivo</span><span class="item-desc">Conti Zecca, trocken</span></div><span class="item-price">4,00 € / 7,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/wein_glas.png" alt=""><h3>Weißwein</h3><span class="cat-size">0,1 l / 0,2 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Grüner Veltliner</span><span class="item-desc">Schwarzböck, trocken</span></div><span class="item-price">3,50 € / 6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Le Rime</span><span class="item-desc">Banfi, trocken</span></div><span class="item-price">4,00 € / 7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Sauvignon Blanc</span><span class="item-desc">Peth-Wetz, trocken</span></div><span class="item-price">4,50 € / 8,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><h3>Rosé</h3><span class="cat-size">0,1 l / 0,2 l</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Rosato</span><span class="item-desc">La Ronca, trocken</span></div><span class="item-price">3,50 € / 6,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/sekt.png" alt=""><h3>Prosecco &amp; Prickelndes</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Prosecco</span><span class="item-desc">La Ronca, trocken · 0,1 l</span></div><span class="item-price">5,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Fruchtsecco</span><span class="item-desc">Prosecco mit einem Saft Ihrer Wahl</span></div><span class="item-price">5,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Crémant</span><span class="item-desc">Nur als Flasche erhältlich</span></div><span class="item-price">34,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Crémant Rosé</span><span class="item-desc">Nur als Flasche erhältlich</span></div><span class="item-price">34,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/schnaps.png" alt=""><h3>Schnaps</h3><span class="cat-size">2 cl / 4 cl</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Alte Haselnuss</span></div><span class="item-price">3,50 € / 6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Alte Himbeere</span></div><span class="item-price">3,50 € / 6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Williams Christ Birne</span></div><span class="item-price">3,50 € / 6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Jägermeister</span></div><span class="item-price">2,50 € / 4,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Absolut Vodka</span></div><span class="item-price">2,50 € / 4,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Grey Goose Vodka</span></div><span class="item-price">4,50 € / 8,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Houdini</span></div><span class="item-price">2,00 € / 3,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Baileys</span></div><span class="item-price">3,00 € / 5,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/longdrink.png" alt=""><h3>Longdrinks</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Bombay Tonic</span></div><span class="item-price">7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Gordons Tonic</span></div><span class="item-price">6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Cuba Libre</span></div><span class="item-price">7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Vodka Lemon/Orange/Cola</span></div><span class="item-price">7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Jackie Cola</span></div><span class="item-price">7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Campari Orange</span></div><span class="item-price">7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Sarti Lemon</span></div><span class="item-price">7,50 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/Cocktail_tallglass.png" alt=""><h3>Longdrinks alkoholfrei</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Gordons Tonic</span></div><span class="item-price">6,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Cuba Libre</span></div><span class="item-price">6,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Lav’a Belle Lemon</span></div><span class="item-price">7,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/Aperitif.png" alt=""><h3>Aperitif</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Aperol Spritz</span></div><span class="item-price">8,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Sarti Spritz</span></div><span class="item-price">8,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Lav’a Belle Spritz</span></div><span class="item-price">8,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Wildberry Lillet</span></div><span class="item-price">8,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Grapefruit Lillet</span></div><span class="item-price">8,00 €</span></div>
+            </div>
+            <div class="menu-category">
+              <div class="cat-header"><img class="menu-icon" src="Bilder/Aperitif_alkoholfrei.png" alt=""><h3>Aperitif alkoholfrei</h3></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Orange Spritz</span></div><span class="item-price">7,00 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Lav’a Belle Spritz</span></div><span class="item-price">7,50 €</span></div>
+              <div class="menu-item"><div class="item-info"><span class="item-name">Wildberry Lillet</span></div><span class="item-price">7,00 €</span></div>
+            </div>
+          </div>
+          <div class="highlight-card"><h3>Vorbestellungen für die Pause</h3><p>Keine Lust auf Stress in der Pause? Einfach an der Bar vorbestellen und entspannt genießen.</p></div>
+        </div>
+        <p class="menu-notice">Alle Preise in Euro inklusive Mehrwertsteuer. Bitte frage unser Team nach Informationen zu Allergenen und Zusatzstoffen.</p>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <span class="section-meta">Kultur und Veranstaltungen</span>
+        <h2>Was ist los im Theatercafé?</h2>
+        <p class="section-intro">Im Schauspielhaus ist immer etwas los. Und auch das Theatercafé bringt eigene Veranstaltungen auf die Bühne. Freu dich auf Konzerte, Pub Quiz, Poetry Slam und Karaoke. Dazu kommen besondere Anlässe wie gemeinsames Weihnachtssingen oder unser Neujahrsbrunch. Es gibt immer wieder einen guten Grund, vorbeizukommen.</p>
+        <div class="event-list">
+          <article class="event-card event-card-with-poster">
+            <div class="event-date"><time datetime="2026-12-26">26. Dezember 2026</time><span>Eintritt frei</span></div>
+            <div class="event-details">
+              <h3>Glühweinparty</h3>
+              <p>Wir feiern mit Glühwein &amp; Beats im überdachten Winterpavillon.<br>Ab 18:00 Uhr bis 2:00 Uhr.<br>Glühwein (weiß oder rot): 2,50 €.<br>Kinderpunsch: 2,00 €.</p>
+            </div>
+            <button class="event-poster-button" type="button" aria-label="Glühweinparty-Plakat vergrößern">
+              <img class="event-poster" src="Bilder/Glühweinparty.png" alt="Plakat für Glühwein &amp; Beats am 26. Dezember ab 18 Uhr" loading="lazy">
+            </button>
+          </article>
+          <article class="event-card event-card-with-poster">
+            <div class="event-date"><time datetime="2026-12-31">31. Dezember 2026</time><span>Silvester</span></div>
+            <div class="event-details">
+              <h3>Silvester im Theatercafé</h3>
+              <p>„Was ihr wollt“ im Schauspielhaus: 20:00–22:45 Uhr<br>Silvesterparty im Anschluss: Zugang nur mit Vorstellungsticket<br>Das Theatercafé ist nicht regulär geöffnet.</p>
+            </div>
+            <button class="event-poster-button" type="button" aria-label="Was ihr wollt-Plakat vergrößern">
+              <img class="event-poster" src="Bilder/Was%20Ihr%20Wollt.png" alt="Plakat für Was ihr wollt von William Shakespeare" loading="lazy">
+            </button>
+          </article>
+          <article class="event-card event-card-with-poster">
+            <div class="event-date"><time datetime="2027-01-10">10. Januar 2027</time><span>Voranmeldung erforderlich</span></div>
+            <div class="event-details">
+              <h3>Neujahrsbrunch</h3>
+              <p>Wir starten gemeinsam und gemütlich ins neue Jahr. Voranmeldung erforderlich. Weitere Infos folgen.</p>
+            </div>
+            <button class="event-poster-button" type="button" aria-label="Neujahrsbrunch-Plakat vergrößern">
+              <img class="event-poster" src="Bilder/Neujahrsbrunch.png" alt="Plakat für den Neujahrsbrunch am 10. Januar 2027" loading="lazy">
+            </button>
+          </article>
+          <article class="event-card event-card-with-poster">
+            <div class="event-date"><time datetime="2027-01-30">30. Januar 2027</time><span>Eintritt frei</span><span>Voranmeldung erforderlich</span></div>
+            <div class="event-details">
+              <h3>Pub Quiz</h3>
+              <p>Teams müssen aus 4–6 Personen bestehen.<br>Voranmeldung per E-Mail: <a class="event-email-link" href="mailto:theatercafe.magdeburg@gmail.com">theatercafe.magdeburg@gmail.com</a>.<br>Weitere Informationen folgen.<br>Es gibt Preise zu gewinnen.</p>
+            </div>
+            <button class="event-poster-button" type="button" aria-label="Pub-Quiz-Plakat vergrößern">
+              <img class="event-poster" src="Bilder/Pubquiz%2030.01.27.png" alt="Plakat für das Pub Quiz am 30. Januar 2027" loading="lazy">
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservierung">
+      <div class="container">
+        <div class="reservation-box">
+          <span class="section-meta">Dein Platz bei uns</span>
+          <h2>Reservierung</h2>
+          <p>Du möchtest mit Freunden kommen oder einen Tisch für einen besonderen Anlass reservieren? Hier findest du bald die Möglichkeit dazu. Bis dahin erreichst du uns über die Kontaktdaten unten.</p>
+          <div class="orderbird-placeholder">
+            <strong>Hier kommt das Reservierungstool hin</strong>
+            Noch ist die Bühne frei – das Tool wird später eingebunden.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div id="kontakt">
+          <h4>Kontakt</h4>
+          <p><strong>Theatercafé im Schauspielhaus</strong></p>
+          <p>Otto-von-Guericke-Str. 64</p>
+          <p>39104 Magdeburg</p>
+          <p>theatercafe.magdeburg@gmail.com</p>
+          <p>+49171 526 9162</p>
+        </div>
+        <div>
+          <h4>Besuch</h4>
+          <p>Öffnungszeiten</p>
+          <p>Donnerstag: 18:00 - 23:00 Uhr</p>
+          <p>Freitag: 18:00 - 01:00 Uhr</p>
+          <p>Samstag: 18:00 - 01:00 Uhr</p>
+          <p>Sonntag: 18:00 - 23:00 Uhr</p>
+        </div>
+        <div id="impressum">
+          <h4>Impressum</h4>
+          <p><strong>Theatercafé im Schauspielhaus</strong></p>
+          <p>Otto-von-Guericke-Str. 64</p>
+          <p>39104 Magdeburg</p>
+          <p>Inhaber: Florian Köhler</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Theatercafé im Schauspielhaus</span>
+        <div>
+          <a href="#start">Nach oben ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('[role="tab"]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => {
+          const panel = document.getElementById(item.getAttribute('aria-controls'));
+          const isSelected = item === tab;
+
+          item.classList.toggle('active', isSelected);
+          item.setAttribute('aria-selected', String(isSelected));
+          item.tabIndex = isSelected ? 0 : -1;
+          panel.hidden = !isSelected;
+          panel.classList.toggle('active', isSelected);
+        });
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        const tabList = Array.from(tabs);
+        const currentIndex = tabList.indexOf(tab);
+        let nextIndex;
+
+        if (event.key === 'ArrowRight') {
+          nextIndex = (currentIndex + 1) % tabList.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (currentIndex - 1 + tabList.length) % tabList.length;
+        }
+
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          tabList[nextIndex].focus();
+          tabList[nextIndex].click();
+        }
+      });
+    });
+
+    const photoRail = document.getElementById('photo-gallery-track');
+    const previousPhotoButton = document.querySelector('[data-photo-direction="previous"]');
+    const nextPhotoButton = document.querySelector('[data-photo-direction="next"]');
+    const photoLightbox = document.getElementById('photo-lightbox');
+    const photoLightboxImage = document.getElementById('photo-lightbox-image');
+    const photoLightboxCaption = document.getElementById('photo-lightbox-caption');
+    const closePhotoButton = photoLightbox.querySelector('.photo-lightbox-close');
+    const lightboxPreviousButton = photoLightbox.querySelector('.photo-lightbox-previous');
+    const lightboxNextButton = photoLightbox.querySelector('.photo-lightbox-next');
+    const galleryImages = Array.from(photoRail.querySelectorAll('.photo-card img'));
+    const eventPosterButtons = document.querySelectorAll('.event-poster-button');
+    let currentPhotoIndex = -1;
+
+    const showPhoto = (index) => {
+      const image = galleryImages[index];
+      photoLightboxImage.src = image.currentSrc || image.src;
+      photoLightboxImage.alt = image.alt;
+      photoLightboxCaption.textContent = image.closest('.photo-card').querySelector('figcaption').textContent;
+    };
+
+    const openPhoto = (image) => {
+      currentPhotoIndex = galleryImages.indexOf(image);
+      const photoCard = image.closest('.photo-card');
+      photoLightboxImage.src = image.currentSrc || image.src;
+      photoLightboxImage.alt = image.alt;
+      photoLightboxCaption.textContent = photoCard
+        ? photoCard.querySelector('figcaption').textContent
+        : image.alt;
+      lightboxPreviousButton.hidden = currentPhotoIndex === -1;
+      lightboxNextButton.hidden = currentPhotoIndex === -1;
+      photoLightbox.showModal();
+    };
+
+    const movePhoto = (direction) => {
+      currentPhotoIndex = (currentPhotoIndex + direction + galleryImages.length) % galleryImages.length;
+      showPhoto(currentPhotoIndex);
+    };
+
+    galleryImages.forEach((image) => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.setAttribute('aria-label', `Foto vergrößern: ${image.alt}`);
+    });
+
+    photoRail.addEventListener('click', (event) => {
+      const image = event.target.closest('.photo-card img');
+      if (image) openPhoto(image);
+    });
+
+    eventPosterButtons.forEach((button) => {
+      button.addEventListener('click', () => openPhoto(button.querySelector('.event-poster')));
+    });
+
+    photoRail.addEventListener('keydown', (event) => {
+      const image = event.target.closest('.photo-card img');
+      if (image && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        openPhoto(image);
+      }
+    });
+
+    photoLightbox.addEventListener('click', (event) => {
+      if (event.target === photoLightbox) photoLightbox.close();
+    });
+
+    closePhotoButton.addEventListener('click', () => photoLightbox.close());
+    lightboxPreviousButton.addEventListener('click', () => movePhoto(-1));
+    lightboxNextButton.addEventListener('click', () => movePhoto(1));
+
+    photoLightbox.addEventListener('keydown', (event) => {
+      if (currentPhotoIndex !== -1 && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        movePhoto(-1);
+      } else if (currentPhotoIndex !== -1 && event.key === 'ArrowRight') {
+        event.preventDefault();
+        movePhoto(1);
+      } else if (event.key === 'Escape') {
+        photoLightbox.close();
+      }
+    });
+
+    const updatePhotoControls = () => {
+      const maxScrollLeft = photoRail.scrollWidth - photoRail.clientWidth;
+      previousPhotoButton.disabled = photoRail.scrollLeft <= 1;
+      nextPhotoButton.disabled = photoRail.scrollLeft >= maxScrollLeft - 1;
+    };
+
+    const scrollPhotos = (direction) => {
+      const firstPhoto = photoRail.querySelector('.photo-card');
+      const gap = parseFloat(getComputedStyle(photoRail).columnGap) || 0;
+      photoRail.scrollBy({
+        left: direction * (firstPhoto.getBoundingClientRect().width + gap),
+        behavior: 'smooth'
+      });
+    };
+
+    previousPhotoButton.addEventListener('click', () => scrollPhotos(-1));
+    nextPhotoButton.addEventListener('click', () => scrollPhotos(1));
+    photoRail.addEventListener('scroll', updatePhotoControls, { passive: true });
+    window.addEventListener('resize', updatePhotoControls);
+    updatePhotoControls();
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
